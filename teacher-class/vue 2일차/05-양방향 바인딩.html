@@ -8,37 +8,46 @@
 <body>
    <div id="app">
 
-       <p>{{ inputText1 }}</p>
+        <p>{{ inputText1 }}</p>
 
-       <!-- 방법 1: v-bind와 v-on을 사용 -->
+        <!-- 방법 1: v-bind와 v-on을 사용 -->
+        <!-- v-on : 요소 -> 데이터 (input 태그에 입력하면 inputText1의 value 로 할당) -->
+        <!-- v-bind : 데이터 -> 요소 (inputText1 데이터가 바뀌면 p태그(요소)에 표시)  -->
+        <input :value="inputText1" @input="onInput">
 
+        <p>{{ inputText2 }}</p>
 
-       <p>{{ inputText2 }}</p>
-
-       <!-- 방법 2: v-model을 사용 -->
-
+        <!-- 방법 2: v-model을 사용 -->
+        <input v-model="inputText2">
 
 
    </div>
 
    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
    <script>
-       const { createApp, ref } = Vue
+        // 1.
+        const { createApp, ref } = Vue
 
-       const app = createApp({
-           setup() {
-        
+        // 2.
+        const app = createApp({
+            setup() {
+                const inputText1 = ref('')  // {value: ''}
+                const inputText2 = ref('')
 
+                const onInput = function (event) {
+                    // event.currentTarget.value : 이벤트가 발생한 요소 (input 태그에 입력)
+                    inputText1.value = event.currentTarget.value
+                }
             
-               return {
-  
-
-
-               }
-           }
-       })
-
-       app.mount('#app')
+                return {
+                    inputText1,
+                    inputText2,
+                    onInput,
+                }
+            }
+        })
+        // 3.
+        app.mount('#app')
    </script>
 </body>
 </html>
