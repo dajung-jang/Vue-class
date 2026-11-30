@@ -18,25 +18,37 @@
   <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
   <script>
 
+    // 1, 구조분해 할당
     const { createApp, ref, onMounted, onUpdated, watch } = Vue
 
+    // 2. createApp 함수
     const app = createApp({
       setup() {
         // 반응형 변수들 선언
         const count = ref(0)
         const message = ref(null)
 
+        // onMounted : 컴포넌트가 처음 화면에 그려질때 한번 실행
+        // onUpdated : 컴포넌트가 업데이트 될 때 마다 실행
         // 처음 마운트될 때
-
+        onMounted (() => {
+          message.value = 'mounted'
+        })
 
         
         // count가 변경될 때만 updated! 메시지 표시
         // 1. watch 사용
-
+        // watch(count, () => {
+        //   message.value = 'updated'
+        // })
 
 
         // 2. onUpdated 사용
-
+        onUpdated(() => {
+          if (count.value > 0) {
+            message.value = 'updated'
+          }
+        })
 
 
         return {
@@ -45,7 +57,7 @@
         }
       }
     })
-
+    // 3. mount
     app.mount('#app')
   </script>
 </body>
