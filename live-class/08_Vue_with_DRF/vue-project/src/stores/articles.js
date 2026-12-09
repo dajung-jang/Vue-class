@@ -11,7 +11,8 @@ export const useArticleStore = defineStore('article', () => {
   const getArticles = function () {
     axios({
       method: 'GET',
-      url: `${API_URL}/api/v1/articles/`
+      url: `${API_URL}/api/v1/articles/`,
+      // headers: 
     })
       .then(res => {
         // console.log(res)
